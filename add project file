@@ -1,0 +1,185 @@
+#include <iostream>
+#include <fstream>
+#include <string>
+#include <vector>
+using namespace std;
+
+void get_student_information(){
+    string student_name;
+    string ID;
+
+    cout << "Enter the student name :" << endl;
+    cin >> student_name;
+    while(true){
+        cout << "Enter the nine digit ID :" << endl;
+        cin >> ID;
+
+        string review_ID = ID;
+        int lenght = review_ID.length();
+
+        if(lenght != 9){
+            cout << "wrong ID" << endl;
+        }
+        else{
+            break;
+        }
+    }
+
+    double gpa;
+    int classes_number;
+    double sum = 0;
+    int vahed = 0;
+
+    cout << "How many classes does " << student_name << " have ?" << endl;
+    cin >> classes_number;
+
+    double grade[classes_number];
+    string course[classes_number];
+    int credits[classes_number];
+
+    for (int i=0 ; i<classes_number ; i++){
+        cout << "Enter the course :" << endl;
+        cin >> course[i];
+
+        cout << "Enter the grade :" << endl;
+        cin >> grade[i];
+
+        cout << "Enter the credits :" << endl;
+        cin >> credits[i];
+
+        sum = sum + (grade[i] * credits[i]);
+        vahed = vahed + credits[i];
+    }
+
+    gpa = sum / vahed;
+
+    fstream myfile("Erfan.txt" , ios::app | ios::in | ios::out);
+    myfile << ID << " is student ID for " << student_name <<  " / GPA is : " << gpa << " / " ;
+    for (int i=0 ; i<classes_number ; i++){
+        myfile << course[i] << " : grade is " << grade[i] << " / credits of "<< course[i] << " is : " << credits[i] << " / ";
+    }
+    myfile << endl << endl;
+    myfile.close();
+}
+
+void search_student(){
+    string ID;
+    cout << "Enter the id of the student whose information you want to see : "<< endl;
+    cin >> ID;
+
+    ifstream document("Erfan.txt");
+
+    string row;
+    if ( document.is_open() ){
+        while( getline( document , row )){
+            if ( row[0]==ID[0] && row[1]==ID[1] && row[2]==ID[2] && row[3]==ID[3] && row[4]==ID[4] && row[5]==ID[5] && row[6]==ID[6] && row[7]==ID[7] && row[8]==ID[8]){
+                cout << row << endl;
+            }
+        }
+    }
+}
+
+void read_file(){
+    string row;
+
+    ifstream document("Erfan.txt");
+
+    if (document.is_open()){
+
+        while (getline(document , row)){
+            cout << row << endl;
+        }
+        document.close();
+    }
+    else{
+        cout << "file is not open" << endl;
+    }
+}
+
+void delete_file(){
+    int row = 0;
+    int ID_s;
+
+    string ID;
+    cout << "Enter the id of the student whose information you want to delete : " << endl;
+    cin >> ID;
+
+    ifstream document("Erfan.txt");
+
+    string streak;
+    if(document.is_open()){
+
+        while(getline(document , streak)){
+
+            if(streak[0]==ID[0] && streak[1]==ID[1] && streak[2]==ID[2] && streak[3]==ID[3] && streak[4]==ID[4] && streak[5]==ID[5] && streak[6]==ID[6] && streak[7]==ID[7] && streak[8]==ID[8] ){
+                ID_s = row;
+            }
+            else{
+                row++;
+            }
+
+        }
+    }
+
+    fstream my_file("Erfan.txt");
+
+    vector<string>tails;
+    string mark;
+
+    while(getline(my_file , mark)){
+        tails.push_back(mark);
+    }
+
+    my_file.close();
+
+    ofstream file("Erfan.txt");
+
+    for(int i=0 ; i<tails.size()  ; i++){
+        if(i != ID_s){
+            file << tails[i] << endl;
+        }
+    }
+    
+    file.close();
+}
+
+int main (){
+    cout << "Hello, in this program we are going to calculate your average grades " << endl << endl;
+
+    int choice = 0;
+    
+    do {
+        cout << "---------------------------------------------------------------" << endl;
+        cout << "choose one number : " << endl;
+        cout << "1) get a student information" << endl;
+        cout << "2) read the file" << endl;
+        cout << "3) delete" << endl;
+        cout << "4) search a student" << endl;
+        cout << "5) exit" << endl;
+        cout << "---------------------------------------------------------------" << endl;
+
+        cin >> choice;
+
+        switch(choice){
+            case 1 :
+                get_student_information();
+                break;
+
+            case 2 :
+                read_file();
+                break;
+
+            case 3 :
+                delete_file();
+                break;
+
+            case 4 : 
+                search_student();
+                break;
+
+            default :
+                break;
+            }
+    }while (choice != 5);
+    return 0;  
+    }
